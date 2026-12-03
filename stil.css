@@ -1,0 +1,204 @@
+@charset "utf-8";
+/* CSS Document */
+ 
+    /* Slayt 11 & 41: CSS Yazım Kuralları ve Box-Sizing */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f6f9;
+      color: #222222;
+      line-height: 1.6;
+    }
+
+    /* Slayt 32 & 34: Header ve Nav */
+    header.ana-baslik {
+      background-color: #1e293b;
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav.ana-menu {
+      background-color: #334155;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav.ana-menu a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      display: inline-block;
+    }
+
+    nav.ana-menu a:hover {
+      background-color: #475569;
+    }
+
+    .kapsayici {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    .bolum-karti {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+
+    /* Slayt 8: Flexbox ve Grid Örnekleri */
+    .flex-kutu {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .flex-kutu div {
+      flex: 1;
+      background-color: #e2e8f0;
+      padding: 12px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: auto auto auto;
+      gap: 10px;
+      background-color: #2196F3;
+      padding: 10px;
+      margin-bottom: 15px;
+    }
+
+    .grid-container div {
+      background-color: #ffffff;
+      padding: 10px;
+      text-align: center;
+    }
+
+    /* Slayt 11-12: Klasik Responsive Float Düzeni */
+    .responsive-satir {
+      overflow: auto;
+      border: 1px solid #94a3b8;
+      margin-top: 10px;
+    }
+
+    .menu {
+      float: left;
+      width: 20%;
+    }
+
+    .menuitem {
+      padding: 8px;
+      margin-top: 7px;
+      border-bottom: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+    }
+
+    .main {
+      float: left;
+      width: 60%;
+      padding: 0 20px;
+      overflow: hidden;
+    }
+
+    .right {
+      background-color: #e0f2fe;
+      float: left;
+      width: 20%;
+      padding: 10px 15px;
+      margin-top: 7px;
+    }
+
+    /* Slayt 11: Media Queries (800px ve 500px kırılımları) */
+    @media only screen and (max-width: 800px) {
+      .main {
+        width: 80%;
+        padding: 0 10px;
+      }
+      .right {
+        width: 100%;
+      }
+    }
+
+    @media only screen and (max-width: 500px) {
+      .menu, .main, .right {
+        width: 100%;
+      }
+    }
+
+    /* Slayt 24-30: Semantic Tarayıcı Kartları */
+    .all-browsers {
+      margin: 0;
+      padding: 10px;
+      background-color: lightgray;
+    }
+
+    .all-browsers > h2, .browser {
+      margin: 10px;
+      padding: 10px;
+    }
+
+    .browser {
+      background-color: white;
+    }
+
+    .browser > h3, .browser > p {
+      margin: 4px;
+      font-size: 90%;
+    }
+
+    /* Slayt 35: Aside Kenar Çubuğu */
+    aside.yan-not {
+      width: 30%;
+      padding: 12px 15px;
+      margin-left: 15px;
+      float: right;
+      font-style: italic;
+      background-color: lightgray;
+    }
+
+    /* Slayt 21-22: Kod Etiketleri Görünümü */
+    code, kbd, samp {
+      background-color: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+    }
+
+    table.tablo {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table.tablo th, table.tablo td {
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      text-align: left;
+    }
+
+    table.tablo th {
+      background-color: #e2e8f0;
+    }
+
+    footer.alt-bilgi {
+      background-color: #1e293b;
+      color: #ffffff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    footer.alt-bilgi a {
+      color: #38bdf8;
+    }
+

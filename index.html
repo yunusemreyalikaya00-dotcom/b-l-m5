@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML5 Bölüm 5 - Eksiksiz Çalışma Rehberi</title>
+ <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+  <!-- SLAYT 7 & 32: <header> Banner / Başlık Alanı -->
+  <header class="ana-baslik">
+    <h1>HTML5 Bölüm 5: Tam Uygulama ve Çalışma Sayfası</h1>
+    <p>Dosya Yolları, Responsive Tasarım, Semantic Elemanlar ve Karakter Setleri</p>
+  </header>
+
+  <!-- SLAYT 34: <nav> Ana Gezinme Menüsü -->
+  <nav class="ana-menu">
+    <a href="#dosya-yolu">1. Dosya Yolu</a>
+    <a href="#responsive">2. Layout &amp; Responsive</a>
+    <a href="#kod-etiketleri">3. Bilgisayar Kodu</a>
+    <a href="#semantic">4. Semantic</a>
+    <a href="#kurallar">5. Tavsiyeler</a>
+    <a href="#sembol-emoji">6. Entities &amp; Emoji</a>
+  </nav>
+
+  <main class="kapsayici">
+
+    <!-- =========================================================
+         BÖLÜM 1: DOSYA YOLU (SLAYT 2 - 4)
+         ========================================================= -->
+    <section id="dosya-yolu" class="bolum-karti">
+      <h2>1. Dosya Yolları (Bağıl ve Mutlak Yollar)</h2>
+      <p>Harici resim, CSS ve JS dosyalarına bağlanırken kullanılır. En iyi uygulama <strong>bağıl dosya yolu</strong> kullanmaktır.</p>
+
+      <table class="tablo">
+        <tr>
+          <th>Kod Örneği</th>
+          <th>Klasör Konumu Açıklaması</th>
+        </tr>
+        <tr>
+          <td><code>&lt;img src="resim.jpg"&gt;</code></td>
+          <td>Dosya geçerli HTML sayfasıyla <strong>aynı klasörde</strong> yer alır.</td>
+        </tr>
+        <tr>
+          <td><code>&lt;img src="resimler/resim.jpg"&gt;</code></td>
+          <td>Dosya geçerli klasörün içindeki <strong>resimler</strong> alt klasöründedir.</td>
+        </tr>
+        <tr>
+          <td><code>&lt;img src="/images/picture.jpg"&gt;</code></td>
+          <td>Dosya web sitesinin <strong>kök (root) dizinindeki</strong> images klasöründedir.</td>
+        </tr>
+        <tr>
+          <td><code>&lt;img src="../resim.jpg"&gt;</code></td>
+          <td>Dosya geçerli klasörün <strong>bir seviye üstündeki</strong> klasördedir.</td>
+        </tr>
+        <tr>
+          <td><code>&lt;img src="https://www.w3schools.com/images/picture.jpg"&gt;</code></td>
+          <td><strong>Mutlak dosya yolu:</strong> Başka bir sitedeki tam URL adresidir.</td>
+        </tr>
+      </table>
+
+      <p>Mutlak dosya yolu ile canlı resim örneği (Slayt 38 kuralı: <code>alt</code>, <code>width</code> ve <code>height</code> belirtilmiştir):</p>
+      <img src="https://www.w3schools.com/images/picture.jpg" alt="Dağ Manzarası" width="200" height="140">
+    </section>
+
+    <!-- =========================================================
+         BÖLÜM 2: LAYOUT TEKNİKLERİ VE RESPONSIVE TASARIM (SLAYT 5 - 19)
+         ========================================================= -->
+    <section id="responsive" class="bolum-karti">
+      <h2>2. Layout (Sayfa Düzeni) ve Responsive Tasarım</h2>
+
+      <!-- Slayt 8: Flexbox ve Grid -->
+      <h3>A) CSS Flexbox ve CSS Grid Örneği</h3>
+      <div class="flex-kutu">
+        <div>Flex Kutu 1</div>
+        <div>Flex Kutu 2</div>
+        <div>Flex Kutu 3</div>
+      </div>
+
+      <div class="grid-container">
+        <div>Grid 1</div>
+        <div>Grid 2</div>
+        <div>Grid 3</div>
+      </div>
+
+      <!-- Slayt 11-12: 3 Sütunlu Responsive Float Düzeni -->
+      <h3>B) Responsive Float Düzeni (Tarayıcı penceresini daraltıp test et)</h3>
+      <div style="background-color: #e2e8f0; padding: 15px;">
+        <h2>Cinque Terre</h2>
+        <p>800px altında sağ sütun alta iner; 500px altında tüm sütunlar %100 genişlik olur.</p>
+      </div>
+
+      <div class="responsive-satir">
+        <div class="menu">
+          <div class="menuitem">The Walk</div>
+          <div class="menuitem">Transport</div>
+          <div class="menuitem">History</div>
+          <div class="menuitem">Gallery</div>
+        </div>
+
+        <div class="main">
+          <h2>The Walk</h2>
+          <p>Monterosso'dan Riomaggiore'ye yürüyüş yaklaşık iki saat sürer.</p>
+
+          <!-- Slayt 18: vw Birimi ile Duyarlı Metin -->
+          <p style="font-size: 3vw; color: #0369a1;">
+            Bu yazı <strong>3vw</strong> birimiyle ekran genişliğine göre büyüyüp küçülür.
+          </p>
+
+          <!-- Slayt 15-16: max-width: 100% Duyarlı Resim -->
+          <p><strong>max-width: 100%; height: auto;</strong> resmi orijinal boyutundan fazla büyütmez:</p>
+          <img src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Trulli Evleri" style="max-width: 100%; height: auto;">
+
+          <!-- Slayt 17: <picture> Etiketi ile Ekran Genişliğine Göre Farklı Resim -->
+          <p><strong>&lt;picture&gt;</strong> etiketi tarayıcı genişliğine göre farklı kaynak seçer:</p>
+          <picture>
+            <source srcset="https://www.w3schools.com/images/picture.jpg" media="(max-width: 600px)">
+            <source srcset="https://www.w3schools.com/html/pic_trulli.jpg" media="(max-width: 1500px)">
+            <img src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Duyarlı Görsel" style="max-width: 100%; height: auto;">
+          </picture>
+        </div>
+
+        <div class="right">
+          <h2>What?</h2>
+          <p>Cinque Terre beş köyden oluşur.</p>
+          <h2>Where?</h2>
+          <p>İtalyan Rivierası'nın kuzeybatı kıyısında.</p>
+          <h2>Price?</h2>
+          <p>Yürüyüş ücretsizdir!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BÖLÜM 3: BİLGİSAYAR KODU ELEMANLARI (SLAYT 20 - 22)
+         ========================================================= -->
+    <section id="kod-etiketleri" class="bolum-karti">
+      <h2>3. Bilgisayar Kodu Elemanları</h2>
+      <p><strong>&lt;code&gt; (Program Kodu):</strong> <code>x = 5; y = 6; z = x + y;</code></p>
+      <p><strong>&lt;kbd&gt; (Klavye Girişi):</strong> Belgeyi kaydetmek için <kbd>Ctrl + S</kbd> tuşlarına basın.</p>
+      <p><strong>&lt;samp&gt; (Program Çıktısı):</strong> Bilgisayar mesajı: <samp>File not found. Press F1 to continue</samp></p>
+      <p><strong>&lt;var&gt; (Değişken):</strong> Üçgenin alanı: 1/2 x <var>b</var> x <var>h</var> (<var>b</var> taban, <var>h</var> yüksekliktir).</p>
+    </section>
+
+    <!-- =========================================================
+         BÖLÜM 4: SEMANTIC (ANLAMSAL) ELEMANLAR (SLAYT 23 - 36)
+         ========================================================= -->
+    <section id="semantic" class="bolum-karti">
+      <h2>4. Semantic (Anlamsal) Elemanlar</h2>
+
+      <!-- Slayt 35: <aside> Kenar Çubuğu -->
+      <aside class="yan-not">
+        <h4>&lt;aside&gt; Kenar Çubuğu</h4>
+        <p>Ana içerikle dolaylı ilişkili yan bilgileri sağda veya solda göstermek için kullanılır.</p>
+      </aside>
+
+      <p><strong>&lt;section&gt;</strong> tematik bölümleri, <strong>&lt;article&gt;</strong> ise kendi başına anlamlı bağımsız içerikleri (blog yazısı, haber, ürün kartı) tanımlar. Slayt 31'de vurgulandığı gibi <code>&lt;section&gt;</code> içinde <code>&lt;article&gt;</code> veya <code>&lt;article&gt;</code> içinde <code>&lt;section&gt;</code> kullanılabilir.</p>
+      <p>Bugün <time datetime="2026-12-03">3 Aralık 2026</time> ve önemli kısımları <mark>&lt;mark&gt; etiketiyle</mark> vurgulayabiliriz.</p>
+
+      <div style="clear: both;"></div>
+
+      <!-- Slayt 24-26 & 30: İç İçe Article ve Figure/Figcaption Örneği -->
+      <article class="all-browsers">
+        <header>
+          <h2>En Popüler Web Tarayıcıları (&lt;article&gt; İçinde &lt;header&gt;)</h2>
+        </header>
+
+        <article class="browser">
+          <h3>Google Chrome</h3>
+          <p>Google tarafından geliştirilen ve 2008'de yayınlanan dünyanın en popüler web tarayıcısıdır.</p>
+        </article>
+
+        <article class="browser">
+          <h3>Mozilla Firefox</h3>
+          <p>Mozilla tarafından geliştirilen açık kaynaklı web tarayıcısıdır.</p>
+        </article>
+
+        <article class="browser">
+          <h3>Microsoft Edge</h3>
+          <p>Microsoft tarafından 2015'te Internet Explorer'ın yerine yayınlanan tarayıcıdır.</p>
+        </article>
+
+        <!-- Slayt 36: <figure> ve <figcaption> -->
+        <figure style="background-color: #ffffff; padding: 10px; margin: 10px;">
+          <img src="https://www.w3schools.com/html/pic_trulli.jpg" alt="Trulli" style="max-width: 100%; height: auto;">
+          <figcaption>Fig.1 - Trulli, Puglia, İtalya (&lt;figcaption&gt; resim altyazısı).</figcaption>
+        </figure>
+      </article>
+
+      <!-- Slayt 7 & 27: <details> ve <summary> -->
+      <details style="margin-top: 15px; background-color: #f8fafc; padding: 10px; border: 1px solid #cbd5e1;">
+        <summary><strong>&lt;details&gt; ve &lt;summary&gt; (Tıkla ve Aç/Kapat)</strong></summary>
+        <p>Kullanıcının talep üzerine açıp kapatabileceği ek ayrıntılar bu alanın içine yazılır.</p>
+      </details>
+    </section>
+
+    <!-- =========================================================
+         BÖLÜM 5: TAVSİYELER / KODLAMA STANDARTLARI (SLAYT 37 - 42)
+         ========================================================= -->
+    <section id="kurallar" class="bolum-karti">
+      <h2>5. HTML5 Yazım Kuralları (Tavsiyeler)</h2>
+      <ul>
+        <li>Belge türünü en üstte <code>&lt;!DOCTYPE html&gt;</code> ile bildir ve <code>&lt;html lang="tr"&gt;</code> ekle.</li>
+        <li>Tüm etiket ve parametre adlarını <strong>küçük harfle</strong> yaz, tüm etiketleri kapat.</li>
+        <li>Özellik değerlerini çift tırnak içine al ve <code>=</code> işaretinin sağında/solunda boşluk bırakma.</li>
+        <li>Her sayfada mutlaka <code>&lt;title&gt;</code>, <code>&lt;meta charset="UTF-8"&gt;</code> ve <code>viewport</code> meta etiketini kullan.</li>
+        <li>CSS kurallarında açılış parantezini <code>{</code> seçiciyle aynı satıra koy, son satır dahil her kuralın sonuna noktalı virgül <code>;</code> ekle.</li>
+        <li>Dosya uzantılarını küçük harfle (<code>.html</code>, <code>.css</code>, <code>.js</code>) kaydet.</li>
+      </ul>
+    </section>
+
+    <!-- =========================================================
+         BÖLÜM 6: ENTITIES, CHARSETS, SEMBOLLER VE EMOJİLER (SLAYT 43 - 53)
+         ========================================================= -->
+    <section id="sembol-emoji" class="bolum-karti">
+      <h2>6. Entities, Karakter Setleri (Charsets), Semboller ve Emojiler</h2>
+
+      <p><strong>Karakter Setleri (Slayt 47-49):</strong> İlk standart 128 karakterlik <strong>ASCII</strong> idi. Windows'ta <strong>ANSI (Windows-1252)</strong>, HTML4'te <strong>ISO-8859-1</strong> kullanıldı. Günümüzde tüm dilleri ve emojileri destekleyen <strong>UTF-8</strong> standarttır.</p>
+
+      <table class="tablo">
+        <tr>
+          <th>Kategori</th>
+          <th>Örnekler (Tarayıcı Çıktısı)</th>
+          <th>Kullanılan HTML Kodları</th>
+        </tr>
+        <tr>
+          <td><strong>HTML Entities (Slayt 44-45)</strong></td>
+          <td>&lt; &gt; &amp; &quot; &apos; &cent; &pound; &yen; &euro; &copy; &reg; | a&#768; a&#769; o&#770;</td>
+          <td><code>&amp;lt; &amp;gt; &amp;amp; &amp;quot; &amp;apos; &amp;cent; &amp;pound; &amp;yen; &amp;euro; &amp;copy; &amp;reg; &amp;nbsp;</code></td>
+        </tr>
+        <tr>
+          <td><strong>Matematik Sembolleri (Slayt 51)</strong></td>
+          <td>&forall; &part; &exist; &empty; &nabla; &isin; &notin; &ni; &prod; &sum;</td>
+          <td><code>&amp;forall; &amp;part; &amp;exist; &amp;empty; &amp;nabla; &amp;isin; &amp;notin; &amp;ni; &amp;prod; &amp;sum;</code></td>
+        </tr>
+        <tr>
+          <td><strong>Oklar ve İskambil (Slayt 51)</strong></td>
+          <td>&larr; &uarr; &rarr; &darr; | &spades; &clubs; &hearts; &diams; | &trade;</td>
+          <td><code>&amp;larr; &amp;uarr; &amp;rarr; &amp;darr; &amp;spades; &amp;clubs; &amp;hearts; &amp;diams; &amp;trade;</code></td>
+        </tr>
+        <tr>
+          <td><strong>Yunan Harfleri (Slayt 51)</strong></td>
+          <td>&Alpha; &Beta; &Gamma; &Delta; &Epsilon; &Zeta;</td>
+          <td><code>&amp;Alpha; &amp;Beta; &amp;Gamma; &amp;Delta; &amp;Epsilon; &amp;Zeta;</code></td>
+        </tr>
+        <tr>
+          <td><strong>UTF-8 Emojiler (Slayt 53)</strong></td>
+          <td style="font-size: 24px;">&#128507; &#128508; &#128512; &#128514; &#128521; &#128525; &#128526;</td>
+          <td><code>&amp;#128507; &amp;#128508; &amp;#128512; &amp;#128514; &amp;#128521; &amp;#128525; &amp;#128526;</code></td>
+        </tr>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- SLAYT 26 & 33: <footer> Altbilgi Alanı -->
+  <footer class="alt-bilgi">
+    <p>Hazırlayan: Bilgisayar Programcılığı Öğrencisi | HTML5 Bölüm 5 Uygulaması</p>
+    <p><a href="mailto:ornek@aku.edu.tr">ornek@aku.edu.tr</a></p>
+  </footer>
+
+</body>
+</html>
